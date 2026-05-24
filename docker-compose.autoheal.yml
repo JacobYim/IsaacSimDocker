@@ -1,0 +1,15 @@
+# 선택 오버레이: healthcheck 가 unhealthy 로 판정한 컨테이너를 자동 재시작.
+# restart: unless-stopped 는 "종료"만 잡으므로, "행(hang)" 상태까지 복구하려면 함께 사용.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.autoheal.yml up -d
+services:
+  autoheal:
+    image: willfarrell/autoheal:latest
+    container_name: isaac-sim-autoheal
+    restart: unless-stopped
+    environment:
+      - AUTOHEAL_CONTAINER_LABEL=all   # autoheal=true 라벨 또는 모든 컨테이너 감시
+      - AUTOHEAL_INTERVAL=15           # 헬스 상태 확인 주기(초)
+      - AUTOHEAL_START_PERIOD=180      # 시작 직후 유예(초)
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro

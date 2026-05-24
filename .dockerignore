@@ -1,0 +1,5 @@
+.env
+isaac-data/
+workspace/
+.git/
+*.md
